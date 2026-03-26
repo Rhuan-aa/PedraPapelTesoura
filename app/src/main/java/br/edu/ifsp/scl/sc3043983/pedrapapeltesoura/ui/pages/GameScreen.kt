@@ -30,14 +30,43 @@ import br.edu.ifsp.scl.sc3043983.pedrapapeltesoura.utils.Option
 fun GameScreen(modifier: Modifier, gameMode: GameMode) {
     var playerScore by remember { mutableIntStateOf(0) }
     var playerOption by remember { mutableStateOf<Option?>(null) }
+    var winnerMessage by remember { mutableStateOf<String?>(null) }
     var bots by remember {
         mutableStateOf(
             if (gameMode == GameMode.TWO_PLAYERS) {
                 listOf(JaKenBot())
             } else {
-                listOf(JaKenBot("Bot1"), JaKenBot("Bot2"))
+                listOf(JaKenBot("Bot 1"), JaKenBot("Bot 2"))
             }
         )
+    }
+
+    fun isWinner() {
+        val winners = mutableListOf<String>()
+        if (playerScore >= 10){
+            winners.add("Player")
+        }
+        bots.forEach { bot ->
+            if (bot.score >= 10) {
+                winners.add(bot.name)
+            }
+        }
+        if (winners.isNotEmpty()) {
+            winnerMessage = winners.joinToString()
+        }
+    }
+
+    fun playBots (option : Option) {
+        playerOption = option
+        bots.forEach { bot ->
+            bot.play()
+            if (option.beats(bot.option)) {
+                playerScore++
+            } else if (bot.option.beats(option)){
+                bot.score++
+            }
+        }
+        isWinner()
     }
 
     Column (
@@ -64,17 +93,17 @@ fun GameScreen(modifier: Modifier, gameMode: GameMode) {
         ){
             CardButton(
                 imageRes = R.drawable.ic_rock,
-                onClick = { playerOption = Option.ROCK },
+                onClick = { playBots(Option.ROCK) },
                 modifier = Modifier.weight(1f)
             )
             CardButton(
                 imageRes = R.drawable.ic_paper,
-                onClick = { playerOption = Option.PAPER },
+                onClick = { playBots(Option.PAPER) },
                 modifier = Modifier.weight(1f)
             )
             CardButton(
                 imageRes = R.drawable.ic_scissors,
-                onClick = { playerOption = Option.SCISSORS },
+                onClick = { playBots(Option.SCISSORS) },
                 modifier = Modifier.weight(1f)
             )
         }
