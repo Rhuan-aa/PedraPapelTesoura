@@ -2,4 +2,5 @@
     <string name="app_name">PedraPapelTesoura</string>
     <string name="three_players">3 Jogadores</string>
     <string name="two_players">2 Jogadores</string>
+    <string name="score">Score: %1$d</string>
 </resources>

@@ -25,7 +25,7 @@ private val LightColorScheme = lightColorScheme(
     secondary = DarkGrey,
     onSecondary = LightGreen,
     background = DarkGreen,
-    onBackground = DarkGreen,
+    onBackground = PureWhite,
 )
 
 @Composable

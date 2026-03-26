@@ -67,3 +67,16 @@ fun SelectionScreenPreview() {
         }
     }
 }
+
+@Preview(showBackground = true)
+@Composable
+fun GameScreenPreview() {
+    PedraPapelTesouraTheme {
+        Surface (
+            modifier = Modifier.fillMaxSize(),
+            color = MaterialTheme.colorScheme.background
+        ) {
+            GameScreen(modifier = Modifier.fillMaxSize(), gameMode = GameMode.TWO_PLAYERS)
+        }
+    }
+}
