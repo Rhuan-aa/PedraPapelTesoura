@@ -4,7 +4,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -19,28 +22,34 @@ import br.edu.ifsp.scl.sc3043983.pedrapapeltesoura.utils.GameMode
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContent {
-            val navController = rememberNavController()
-            NavHost(navController = navController, startDestination = "selection") {
-                composable("selection") {
-                    SelectionScreen(
-                        modifier = Modifier.fillMaxSize(),
-                        onGameStart = { gameMode ->
-                            navController.navigate("game/${gameMode.name}")
+            PedraPapelTesouraTheme {
+                Surface (
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
+                    val navController = rememberNavController()
+                    NavHost(navController = navController, startDestination = "selection") {
+                        composable("selection") {
+                            SelectionScreen(
+                                modifier = Modifier.fillMaxSize(),
+                                onGameStart = { gameMode ->
+                                    navController.navigate("game/${gameMode.name}")
+                                }
+                            )
                         }
-                    )
-                }
-                composable("game/{gameMode}") { backStackEntry ->
-                    val modeString = backStackEntry.arguments?.getString("gameMode")
-                    val selectedMode = modeString?.let { GameMode.valueOf(it) }
-                        ?: GameMode.TWO_PLAYERS
-                    GameScreen(
-                        modifier = Modifier.fillMaxSize(),
-                        gameMode = selectedMode
-                    )
-                }
+                        composable("game/{gameMode}") { backStackEntry ->
+                            val modeString = backStackEntry.arguments?.getString("gameMode")
+                            val selectedMode = modeString?.let { GameMode.valueOf(it) }
+                                ?: GameMode.TWO_PLAYERS
+                            GameScreen(
+                                modifier = Modifier.fillMaxSize(),
+                                gameMode = selectedMode
+                            )
+                        }
 
+                    }
+                }
             }
         }
     }
@@ -50,6 +59,11 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun SelectionScreenPreview() {
     PedraPapelTesouraTheme {
-        SelectionScreen(modifier = Modifier.fillMaxSize(),onGameStart = {})
+        Surface (
+            modifier = Modifier.fillMaxSize(),
+            color = MaterialTheme.colorScheme.background
+        ) {
+            SelectionScreen(modifier = Modifier.fillMaxSize(), onGameStart = {})
+        }
     }
 }
