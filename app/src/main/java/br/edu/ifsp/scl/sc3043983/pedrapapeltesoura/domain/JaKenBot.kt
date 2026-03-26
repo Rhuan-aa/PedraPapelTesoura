@@ -1,8 +1,10 @@
 package br.edu.ifsp.scl.sc3043983.pedrapapeltesoura.domain
 
-import androidx.compose.runtime.Composable
+import br.edu.ifsp.scl.sc3043983.pedrapapeltesoura.utils.Option
 
-@Composable
-fun JaKenBot() {
 
+class JaKenBot(var option: Option = Option.ROCK, var score: Int = 0) {
+    fun play() {
+        option = Option.entries.random()
+    }
 }
