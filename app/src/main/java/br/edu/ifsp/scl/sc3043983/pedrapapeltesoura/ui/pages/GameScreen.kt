@@ -1,10 +1,13 @@
 package br.edu.ifsp.scl.sc3043983.pedrapapeltesoura.ui.pages
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -14,10 +17,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import br.edu.ifsp.scl.sc3043983.pedrapapeltesoura.R
 import br.edu.ifsp.scl.sc3043983.pedrapapeltesoura.domain.JaKenBot
+import br.edu.ifsp.scl.sc3043983.pedrapapeltesoura.ui.widget.CardButton
 import br.edu.ifsp.scl.sc3043983.pedrapapeltesoura.utils.GameMode
 import br.edu.ifsp.scl.sc3043983.pedrapapeltesoura.utils.Option
 
@@ -30,7 +35,7 @@ fun GameScreen(modifier: Modifier, gameMode: GameMode) {
             if (gameMode == GameMode.TWO_PLAYERS) {
                 listOf(JaKenBot())
             } else {
-                listOf(JaKenBot(), JaKenBot())
+                listOf(JaKenBot("Bot1"), JaKenBot("Bot2"))
             }
         )
     }
@@ -40,10 +45,12 @@ fun GameScreen(modifier: Modifier, gameMode: GameMode) {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Row {
-            Text(text = stringResource(R.string.score, playerScore))
+        Row (
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Text(text = stringResource(R.string.score, "Player", playerScore))
             bots.forEach { bot ->
-                Text(text = stringResource(R.string.score, bot.score))
+                Text(text = stringResource(R.string.score, bot.name, bot.score))
             }
         }
         Box(
@@ -51,8 +58,25 @@ fun GameScreen(modifier: Modifier, gameMode: GameMode) {
         ){
 
         }
-        Row {
-            Text("Botões de Jogada")
+        Row (
+            modifier = Modifier.weight(0.5f),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ){
+            CardButton(
+                imageRes = R.drawable.ic_rock,
+                onClick = { playerOption = Option.ROCK },
+                modifier = Modifier.weight(1f)
+            )
+            CardButton(
+                imageRes = R.drawable.ic_paper,
+                onClick = { playerOption = Option.PAPER },
+                modifier = Modifier.weight(1f)
+            )
+            CardButton(
+                imageRes = R.drawable.ic_scissors,
+                onClick = { playerOption = Option.SCISSORS },
+                modifier = Modifier.weight(1f)
+            )
         }
     }
 }
